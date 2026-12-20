@@ -214,3 +214,43 @@ if (themeToggle) {
     });
 
 }
+
+
+/* ========================================
+   CARRUSEL DE PROYECTO
+   ======================================== */
+
+document.querySelectorAll(".project-carousel").forEach((carousel) => {
+
+    const slides = [...carousel.querySelectorAll(".carousel-slide")];
+    const dots = [...carousel.querySelectorAll(".carousel-dot")];
+
+    if (slides.length === 0) {
+        return;
+    }
+
+    let index = 0;
+
+    const show = (i) => {
+        index = (i + slides.length) % slides.length;
+
+        slides.forEach((slide, k) => {
+            slide.classList.toggle("is-active", k === index);
+        });
+
+        dots.forEach((dot, k) => {
+            dot.classList.toggle("is-active", k === index);
+        });
+    };
+
+    carousel.querySelector(".carousel-prev")
+        ?.addEventListener("click", () => show(index - 1));
+
+    carousel.querySelector(".carousel-next")
+        ?.addEventListener("click", () => show(index + 1));
+
+    dots.forEach((dot, k) => {
+        dot.addEventListener("click", () => show(k));
+    });
+
+});
